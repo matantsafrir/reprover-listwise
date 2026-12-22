@@ -4,7 +4,7 @@ This repository accompanies the project report. It contains the code, dataset, c
 
 The project's research question: **Can we fine-tune ReProver to use fewer Lean checks while solving about as many theorems?**
 
-To study this, we construct a dedicated dataset and design two loss functions to fine-tune ReProver’s tactic generator to favor first tactics. We then compare the resulting models across several training settings, measuring how many theorems they solve and how many Lean checks they use.
+To study this, we construct a dedicated dataset and design two loss functions to fine-tune ReProver’s tactic generator to favor first tactics that lead to verified proofs. We then compare the resulting models across several training settings, measuring how many theorems they solve and how many Lean checks they use.
 
 On 100 held-out theorems, two of the five tested fine-tuned models solved 77 and 75 theorems, compared with 74 for the original model. They used **36.6%** and **43.7%** fewer Lean checks in total, respectively.
 
@@ -156,4 +156,4 @@ Each full comparison saves `work/evaluation/SPLIT/comparison.json` with solve co
 
 The proof search and Lean interaction build on [ReProver](https://github.com/lean-dojo/ReProver) and [LeanDojo](https://github.com/lean-dojo/LeanDojo). The theorem statements and source contexts come from [Mathlib](https://github.com/leanprover-community/mathlib4). Upstream licenses are in [licenses/](licenses/) and the release archives.
 
-Matan Tsafrir designed and ran the experiments. Codex assisted with implementation, debugging, analysis, and writing. Experiments ran on NYU HPC Cloud Bursting.
+Matan Tsafrir designed and ran the experiments. Codex and Claude assisted with implementation, debugging, analysis, and writing. Experiments ran on NYU HPC Cloud Bursting.
