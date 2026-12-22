@@ -1,8 +1,22 @@
 # Fine-Tuning ReProver to Reduce Lean Checks
 
-Can we fine-tune ReProver to use fewer Lean checks while solving about as many theorems? We label the original model's first tactics by whether a search starting with them finds a Lean-verified proof. The **uniform** target gives successful candidates equal weight. The **proportional** target preserves their relative weights from the original model.
+This repository accompanies the project report. It contains the code, dataset, checkpoints, and saved results for the experiments described there.
 
-On 100 held-out theorems, the uniform models at $5\times10^{-5}$ and $10^{-4}$ used **36.6%** and **43.7%** fewer Lean checks, respectively. They solved 77 and 75 theorems, compared with 74 for the original ReProver. Each configuration was trained once.
+The project's research question: **Can we fine-tune ReProver to use fewer Lean checks while solving about as many theorems?**
+
+We constructed a labeled dataset and used it to fine-tune ReProver with two training targets across several configurations.
+
+On 100 held-out theorems, two of the five tested fine-tuned models solved 77 and 75 theorems, compared with 74 for the original model. They used **36.6%** and **43.7%** fewer Lean checks in total, respectively.
+
+## Repository walkthrough
+
+| Where | What you’ll find |
+|---|---|
+| [Experiment release](https://github.com/matantsafrir/reprover-listwise/releases/tag/experiment-artifacts-v1) | The full labeled dataset and the five checkpoints used in the held-out evaluation |
+| [`data/`](data/) | The theorem splits and the configurations for all ten training runs |
+| [`reprover_listwise/`](reprover_listwise/) and [`lean/`](lean/) | Code for building the dataset, training the models, and evaluating them, plus the pinned Lean environment |
+| [`results/`](results/) and [`figures/`](figures/) | The saved results, training-loss traces, and source for the training plots |
+| [Reproduction instructions](#reproduce-the-experiments) | How to rerun the full pipeline or start at training or evaluation with the released files |
 
 ## Dataset
 
