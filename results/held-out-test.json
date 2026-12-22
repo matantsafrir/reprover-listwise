@@ -1,0 +1,234 @@
+{
+  "protocol": {
+    "split": "test",
+    "manifest_sha256": "bbdbac27cc5ed3d1db5f904d142363c1ac37463dddaf5b7c503fb80ab39657fa",
+    "manifest_size": 100,
+    "timeout": 600.0,
+    "candidates_per_state": 64,
+    "device": "cuda",
+    "cpu_threads": 6,
+    "torch": "2.11.0+cu128",
+    "transformers": "5.24.0"
+  },
+  "models": {
+    "baseline": {
+      "theorems": 100,
+      "solved": 74,
+      "solve_rate": 0.74,
+      "outcomes": {
+        "search_exhausted": 25,
+        "timeout": 1,
+        "verified": 74
+      },
+      "total_lean_checks": 805004,
+      "mean_lean_checks": 8050.04,
+      "mean_lean_checks_per_solved": 177.45945945945945,
+      "search_seconds": 8222.116913014002,
+      "model_sha256": "769fc3b498785e2492b35da4ee3e92a9a48a386807f2885258d6a4340aa2473c",
+      "solved_by_lean_checks": {
+        "1": 8,
+        "8": 36,
+        "16": 48,
+        "32": 61,
+        "64": 67,
+        "128": 67,
+        "192": 68,
+        "256": 68,
+        "512": 70,
+        "1024": 71,
+        "2048": 72,
+        "4096": 73
+      }
+    },
+    "proportional-2100-1e-5": {
+      "theorems": 100,
+      "solved": 75,
+      "solve_rate": 0.75,
+      "outcomes": {
+        "search_exhausted": 23,
+        "timeout": 2,
+        "verified": 75
+      },
+      "total_lean_checks": 658982,
+      "mean_lean_checks": 6589.82,
+      "mean_lean_checks_per_solved": 227.58666666666667,
+      "search_seconds": 7019.377185342001,
+      "model_sha256": "28cd17a35b54d40210076b9e9482a0aa09ea4cd248b3bf30ddb4b0f482728e8e",
+      "solved_by_lean_checks": {
+        "1": 10,
+        "8": 42,
+        "16": 53,
+        "32": 65,
+        "64": 69,
+        "128": 69,
+        "192": 69,
+        "256": 69,
+        "512": 72,
+        "1024": 72,
+        "2048": 72,
+        "4096": 73
+      }
+    },
+    "proportional-2100-5e-5": {
+      "theorems": 100,
+      "solved": 74,
+      "solve_rate": 0.74,
+      "outcomes": {
+        "search_exhausted": 24,
+        "timeout": 2,
+        "verified": 74
+      },
+      "total_lean_checks": 716151,
+      "mean_lean_checks": 7161.51,
+      "mean_lean_checks_per_solved": 61.445945945945944,
+      "search_seconds": 7400.805156755001,
+      "model_sha256": "e13e3f825533a07cc05e7f904b1f913562bc78e7de8863c3e78bccd4320676f1",
+      "solved_by_lean_checks": {
+        "1": 12,
+        "8": 48,
+        "16": 54,
+        "32": 61,
+        "64": 66,
+        "128": 68,
+        "192": 68,
+        "256": 69,
+        "512": 72,
+        "1024": 73,
+        "2048": 74,
+        "4096": 74
+      }
+    },
+    "uniform-2100-5e-5": {
+      "theorems": 100,
+      "solved": 77,
+      "solve_rate": 0.77,
+      "outcomes": {
+        "search_exhausted": 23,
+        "verified": 77
+      },
+      "total_lean_checks": 510705,
+      "mean_lean_checks": 5107.05,
+      "mean_lean_checks_per_solved": 258.3376623376623,
+      "search_seconds": 5627.175508507,
+      "model_sha256": "d503f45f8bf2285fe44b709ee3a297b191f6ba6d7157ce0ecaac1321574760c3",
+      "solved_by_lean_checks": {
+        "1": 16,
+        "8": 39,
+        "16": 50,
+        "32": 59,
+        "64": 64,
+        "128": 68,
+        "192": 70,
+        "256": 70,
+        "512": 73,
+        "1024": 76,
+        "2048": 76,
+        "4096": 76
+      }
+    },
+    "uniform-2100-1e-4": {
+      "theorems": 100,
+      "solved": 75,
+      "solve_rate": 0.75,
+      "outcomes": {
+        "search_exhausted": 24,
+        "timeout": 1,
+        "verified": 75
+      },
+      "total_lean_checks": 453214,
+      "mean_lean_checks": 4532.14,
+      "mean_lean_checks_per_solved": 57.57333333333333,
+      "search_seconds": 5108.741575503,
+      "model_sha256": "194a59ce34abedbf75da017cf90ec999203fda4801283c0556f5381300a696c7",
+      "solved_by_lean_checks": {
+        "1": 20,
+        "8": 39,
+        "16": 47,
+        "32": 55,
+        "64": 60,
+        "128": 66,
+        "192": 70,
+        "256": 70,
+        "512": 73,
+        "1024": 74,
+        "2048": 75,
+        "4096": 75
+      }
+    },
+    "uniform-2100-5e-4": {
+      "theorems": 100,
+      "solved": 51,
+      "solve_rate": 0.51,
+      "outcomes": {
+        "search_exhausted": 49,
+        "verified": 51
+      },
+      "total_lean_checks": 151084,
+      "mean_lean_checks": 1510.84,
+      "mean_lean_checks_per_solved": 63.6078431372549,
+      "search_seconds": 2633.440894620999,
+      "model_sha256": "a9630d2430661e8bae99adfc2c3cb218ac61267d986db64fe89ff1c40e7c606f",
+      "solved_by_lean_checks": {
+        "1": 9,
+        "8": 23,
+        "16": 28,
+        "32": 32,
+        "64": 40,
+        "128": 43,
+        "192": 45,
+        "256": 47,
+        "512": 50,
+        "1024": 51,
+        "2048": 51,
+        "4096": 51
+      }
+    }
+  },
+  "paired_comparisons": [
+    {
+      "before": "baseline",
+      "after": "proportional-2100-1e-5",
+      "newly_solved": 1,
+      "no_longer_solved": 0,
+      "solved_in_both": 74,
+      "mean_lean_check_change_all": -1460.22,
+      "mean_lean_check_change_solved_in_both": 1.527027027027027
+    },
+    {
+      "before": "baseline",
+      "after": "proportional-2100-5e-5",
+      "newly_solved": 2,
+      "no_longer_solved": 2,
+      "solved_in_both": 72,
+      "mean_lean_check_change_all": -888.53,
+      "mean_lean_check_change_solved_in_both": -84.93055555555556
+    },
+    {
+      "before": "baseline",
+      "after": "uniform-2100-5e-5",
+      "newly_solved": 4,
+      "no_longer_solved": 1,
+      "solved_in_both": 73,
+      "mean_lean_check_change_all": -2942.99,
+      "mean_lean_check_change_solved_in_both": -85.27397260273973
+    },
+    {
+      "before": "baseline",
+      "after": "uniform-2100-1e-4",
+      "newly_solved": 3,
+      "no_longer_solved": 2,
+      "solved_in_both": 72,
+      "mean_lean_check_change_all": -3517.9,
+      "mean_lean_check_change_solved_in_both": -3.6944444444444446
+    },
+    {
+      "before": "baseline",
+      "after": "uniform-2100-5e-4",
+      "newly_solved": 3,
+      "no_longer_solved": 26,
+      "solved_in_both": 48,
+      "mean_lean_check_change_all": -6539.2,
+      "mean_lean_check_change_solved_in_both": 44.333333333333336
+    }
+  ]
+}

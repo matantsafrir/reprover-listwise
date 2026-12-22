@@ -1,0 +1,12 @@
+model,theorems,solved,total_lean_checks
+baseline,100,79,637437
+uniform-600-1e-5,100,78,684211
+proportional-600-1e-5,100,80,583901
+uniform-2100-1e-5,100,76,679143
+proportional-2100-1e-5,100,81,517570
+uniform-2100-5e-5,100,79,458627
+proportional-2100-5e-5,100,79,456082
+uniform-2100-1e-4,100,78,382221
+proportional-2100-1e-4,100,79,582861
+uniform-2100-5e-4,100,59,118763
+proportional-2100-5e-4,100,78,687449

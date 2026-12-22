@@ -1,0 +1,81 @@
+{
+  "models": {
+    "uniform-600-1e-5": {
+      "target": "uniform",
+      "theorems": 600,
+      "learning_rate": "1e-5",
+      "epochs": 1,
+      "updates": 450
+    },
+    "proportional-600-1e-5": {
+      "target": "proportional",
+      "theorems": 600,
+      "learning_rate": "1e-5",
+      "epochs": 1,
+      "updates": 450
+    },
+    "uniform-2100-1e-5": {
+      "target": "uniform",
+      "theorems": 2100,
+      "learning_rate": "1e-5",
+      "epochs": 1,
+      "updates": 1603
+    },
+    "proportional-2100-1e-5": {
+      "target": "proportional",
+      "theorems": 2100,
+      "learning_rate": "1e-5",
+      "epochs": 1,
+      "updates": 1603
+    },
+    "uniform-2100-5e-5": {
+      "target": "uniform",
+      "theorems": 2100,
+      "learning_rate": "5e-5",
+      "epochs": 1,
+      "updates": 1603
+    },
+    "proportional-2100-5e-5": {
+      "target": "proportional",
+      "theorems": 2100,
+      "learning_rate": "5e-5",
+      "epochs": 1,
+      "updates": 1603
+    },
+    "uniform-2100-1e-4": {
+      "target": "uniform",
+      "theorems": 2100,
+      "learning_rate": "1e-4",
+      "epochs": 1,
+      "updates": 1603
+    },
+    "proportional-2100-1e-4": {
+      "target": "proportional",
+      "theorems": 2100,
+      "learning_rate": "1e-4",
+      "epochs": 1,
+      "updates": 1603
+    },
+    "uniform-2100-5e-4": {
+      "target": "uniform",
+      "theorems": 2100,
+      "learning_rate": "5e-4",
+      "epochs": 1,
+      "updates": 1603
+    },
+    "proportional-2100-5e-4": {
+      "target": "proportional",
+      "theorems": 2100,
+      "learning_rate": "5e-4",
+      "epochs": 1,
+      "updates": 1603
+    }
+  },
+  "test_models": [
+    "proportional-2100-1e-5",
+    "proportional-2100-5e-5",
+    "uniform-2100-5e-5",
+    "uniform-2100-1e-4",
+    "uniform-2100-5e-4"
+  ]
+}

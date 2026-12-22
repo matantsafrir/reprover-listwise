@@ -1,0 +1,44 @@
+{
+  "pilot_theorems": 10,
+  "draws": 80,
+  "unique_continuations": 50,
+  "proof_replays_passed": 6,
+  "draw_outcomes": {
+    "solved": 30,
+    "initial_error": 42,
+    "check_limit": 8
+  },
+  "latest_successful_check": 141,
+  "budgets": [
+    {
+      "cap": 64,
+      "solved_draws": 26,
+      "mean_lean_checks": 12.4125
+    },
+    {
+      "cap": 128,
+      "solved_draws": 27,
+      "mean_lean_checks": 21.4375
+    },
+    {
+      "cap": 160,
+      "solved_draws": 30,
+      "mean_lean_checks": 25.125
+    },
+    {
+      "cap": 192,
+      "solved_draws": 30,
+      "mean_lean_checks": 28.325
+    },
+    {
+      "cap": 256,
+      "solved_draws": 30,
+      "mean_lean_checks": 34.725
+    },
+    {
+      "cap": 512,
+      "solved_draws": 30,
+      "mean_lean_checks": 60.325
+    }
+  ]
+}

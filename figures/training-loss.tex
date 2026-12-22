@@ -1,0 +1,52 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{axistext}{HTML}{253141}
+\definecolor{gridgray}{HTML}{E4E8EC}
+\definecolor{rateone}{HTML}{0072B2}
+\definecolor{ratefive}{HTML}{009E73}
+\definecolor{rateten}{HTML}{8F5988}
+\definecolor{ratefifty}{HTML}{C74818}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=222pt,
+  height=120pt,
+  axis x line*=bottom,
+  axis y line*=left,
+  axis line style={axistext,line width=.5pt},
+  tick style={axistext,line width=.5pt},
+  tick align=outside,
+  tick label style={font=\footnotesize,text=axistext},
+  label style={font=\footnotesize,text=axistext},
+  title style={font=\footnotesize\bfseries,text=axistext,at={(axis description cs:0,1.04)},anchor=south west},
+  title={@TARGET@ target},
+  xlabel={Optimizer step},
+  ylabel={Cross-entropy loss (30-step average)},
+  xmin=0,xmax=1603,
+  xtick={0,450,800,1200,1603},
+  xticklabels={0,450,800,{1,200},{1,603}},
+  ymin=1.8,ymax=6,ytick={2,3,4,5,6},
+  minor y tick num=0,
+  ymajorgrids,
+  major grid style={gridgray,line width=.45pt},
+  legend columns=4,
+  legend cell align=left,
+  legend style={draw=none,fill=none,font=\scriptsize,text=axistext,
+                at={(0.5,-0.37)},anchor=north,column sep=3pt,row sep=1pt},
+  every axis plot/.append style={no marks,line join=round,line cap=round},
+]
+\addplot[rateone,solid,line width=.7pt] table[x=step,y=average] {@target@-0.tsv};
+\addlegendentry{\(10^{-5}\)}
+\addplot[ratefive,dash pattern=on 3pt off 2pt,line width=.7pt] table[x=step,y=average] {@target@-1.tsv};
+\addlegendentry{\(5\times10^{-5}\)}
+\addplot[rateten,dashdotted,line width=.7pt] table[x=step,y=average] {@target@-2.tsv};
+\addlegendentry{\(10^{-4}\)}
+\addplot[ratefifty,solid,line width=.7pt] table[x=step,y=average] {@target@-3.tsv};
+\addlegendentry{\(5\times10^{-4}\)}
+\addplot[only marks, mark=*, mark size=2pt, mark options={draw=rateone,fill=white,line width=.8pt}, forget plot] coordinates {(450,@END@)};
+\end{axis}
+\end{tikzpicture}
+\end{document}

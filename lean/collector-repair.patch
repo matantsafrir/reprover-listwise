@@ -1,0 +1,32 @@
+--- Lean4Repl.lean
++++ Lean4Repl.lean
+@@ -4,6 +4,7 @@
+ public meta import Lean.Message
+ public meta import Lean.Elab.Tactic
+ public meta import Lean.Elab.Frontend
++public meta import Lean.Util.CollectAxioms
+
+ public meta section
+
+@@ -179,7 +180,7 @@
+   if ! (← withTransparency .all (isExprDefEq tgt pft)) then
+     return {error := s!"proof type mismatch: {tgt_fmt} != {pft_fmt}"}
+
+-  ts0.restore
++  -- The solved environment contains auxiliary declarations made by tactics.
+   let pf ← goalId.withContext $ abstractAllLambdaFVars pf
+   let pft ← inferType pf >>= instantiateMVars
+   ts.restore
+@@ -196,7 +197,11 @@
+       levelParams := lvls
+   }
+   try
+-    let _ ← withoutModifyingEnv (addDecl decl)
++    let hasSorry ← withoutModifyingEnv do
++      addDecl decl
++      return (← Lean.collectAxioms Name.anonymous).contains ``sorryAx
++    if hasSorry then
++      return {error := "proof contains `sorry`"}
+   catch ex =>
+     return {error := s!"kernel type check failed: {← ex.toMessageData.toString}"}
+   let ts_str ← ppTacticState ts

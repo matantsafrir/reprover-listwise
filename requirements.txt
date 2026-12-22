@@ -1,0 +1,3 @@
+# Install torch==2.11.0 from the CUDA 12.8 wheel index first (see README).
+transformers==5.24.0
+sentencepiece==0.2.1

@@ -1,0 +1,41 @@
+--- Lean4Repl.lean
++++ Lean4Repl.lean
+@@ -238,15 +238,28 @@
+         return {sid := next_tsid, tacticState := ts'_str}
+
+
++/-- Restore the root and discard saved states from the preceding search. --/
++private def resetTacticRepl : TacticReplM Response := do
++  let ts ← getInitialState! TacticReplM
++  ts.restore
++  set ({savedStates := #[ts], solvedState := none} : ReplState Tactic.SavedState)
++  let state ← ppTacticState ts
++  return {sid := some 0, tacticState := state}
++
+ end TacticRepl
+
+-private def loop (m : Type → Type) [Monad m] [MonadLift IO m] [MonadError m] (handler : Request → m Response) : m Unit := do
++private def loop (m : Type → Type) [Monad m] [MonadLift IO m] [MonadError m]
++    (handler : Request → m Response) (reset : Option (m Response) := none) : m Unit := do
+  let some inPath ← IO.getEnv "VALIDATION_REPL_IN" | throwError "Missing calibration input pipe"
+  let stdin ← IO.FS.Handle.mk inPath .read
+  while true do
+     let line := (← stdin.getLine).trim
+     if line == "exit" then
+       break
++    if line == "reset" then
++      let some resetAction := reset | throwError "[fatal] reset is unavailable"
++      (← resetAction) |> printResponse
++      continue
+     match (Json.parse line) with
+     | .error err => throwError s!"[fatal] failed to parse JSON {err}"
+     | .ok cmd =>
+@@ -265,7 +278,7 @@
+     -- Print the initial goal.
+     let ts ← initializeTacticRepl
+     -- Interaction through the command line.
+-    let loop := LeanDojo.loop TacticReplM handleRunTac
++    let loop := LeanDojo.loop TacticReplM handleRunTac (some resetTacticRepl)
+     let (_, s) ← loop.run {savedStates := #[ts], solvedState := none}
+     -- Close the proof if we have found a solved tactic state.
+     match s.solvedState with

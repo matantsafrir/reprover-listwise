@@ -1,0 +1,6 @@
+/.venv/
+/models/
+/work/
+/lean/.lake/
+__pycache__/
+.DS_Store
