@@ -4,7 +4,7 @@ This repository accompanies the project report. It contains the code, dataset, c
 
 The project's research question: **Can we fine-tune ReProver to use fewer Lean checks while solving about as many theorems?**
 
-We constructed a labeled dataset and used it to fine-tune ReProver with two training targets across several configurations.
+To study this, we construct a dedicated dataset and design two loss functions to fine-tune ReProver’s tactic generator to favor first tactics. We then compare the resulting models across several training settings, measuring how many theorems they solve and how many Lean checks they use.
 
 On 100 held-out theorems, two of the five tested fine-tuned models solved 77 and 75 theorems, compared with 74 for the original model. They used **36.6%** and **43.7%** fewer Lean checks in total, respectively.
 
